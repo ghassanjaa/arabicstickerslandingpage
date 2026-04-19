@@ -1,0 +1,5 @@
+{"type":"server-started","port":52799,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:52799","screen_dir":"/Users/ghassanjaam/Documents/ArabicStickersLandingPage/.superpowers/brainstorm/20430-1776607035/content","state_dir":"/Users/ghassanjaam/Documents/ArabicStickersLandingPage/.superpowers/brainstorm/20430-1776607035/state"}
+{"type":"screen-added","file":"/Users/ghassanjaam/Documents/ArabicStickersLandingPage/.superpowers/brainstorm/20430-1776607035/content/visual-style.html"}
+{"type":"screen-added","file":"/Users/ghassanjaam/Documents/ArabicStickersLandingPage/.superpowers/brainstorm/20430-1776607035/content/page-structure.html"}
+{"type":"screen-added","file":"/Users/ghassanjaam/Documents/ArabicStickersLandingPage/.superpowers/brainstorm/20430-1776607035/content/waiting.html"}
+{"type":"server-stopped","reason":"owner process exited"}

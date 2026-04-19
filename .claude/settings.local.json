@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Users/ghassanjaam/.claude/plugins/cache/claude-plugins-official/superpowers/5.0.7/skills/brainstorming/scripts/start-server.sh --project-dir /Users/ghassanjaam/Documents/ArabicStickersLandingPage)",
+      "WebFetch(domain:apps.apple.com)",
+      "WebFetch(domain:itunes.apple.com)",
+      "Bash(curl -s \"https://itunes.apple.com/lookup?id=1462738142&country=us\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); r=d['results'][0] if d['results'] else {}; print\\('NAME:',r.get\\('trackName'\\)\\); print\\('RATING:',r.get\\('averageUserRating'\\),'COUNT:',r.get\\('userRatingCount'\\)\\); print\\('ARTWORK:',r.get\\('artworkUrl512'\\)\\); print\\('---SCREENSHOTS iPhone---'\\); [print\\(u\\) for u in r.get\\('screenshotUrls',[]\\)]; print\\('---SCREENSHOTS iPad---'\\); [print\\(u\\) for u in r.get\\('ipadScreenshotUrls',[]\\)]\")",
+      "Bash(curl -sI \"https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/1d/a7/3f/1da73f6c-c436-fe85-77d2-4b5bcbfee54f/82d5b566-7476-4611-a06f-30b45ee8d94e_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-02-01_at_15.34.39.png/600x1067bb.png\")"
+    ]
+  }
+}

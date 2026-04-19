@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Arabic Stickers for Messages — iMessage & WhatsApp</title>
+  <meta name="description" content="500+ Arabic stickers, a custom sticker maker, text repeater, and stylish TextFonts — all in one iOS app. Free on the App Store." />
+  <meta name="theme-color" content="#0B0B0F" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Arabic Stickers for Messages" />
+  <meta property="og:description" content="Speak Arabic in every chat. iMessage & WhatsApp stickers, sticker maker, text repeater, and TextFonts." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'SF Pro Display', 'sans-serif'],
+            ar: ['Tajawal', 'Amiri', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0B0B0F',
+            bone: '#FAFAF7',
+            cream: '#F5F3EE',
+            rose: '#FFE0E9',
+            sky: '#DBEAFE',
+            mint: '#DCFCE7',
+            butter: '#FEF3C7',
+            lilac: '#EDE9FE',
+            peach: '#FFE4D6',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(0,0,0,.15)',
+            lift: '0 30px 60px -20px rgba(0,0,0,.25)',
+            card: '0 8px 24px -10px rgba(0,0,0,.10)',
+          },
+          animation: {
+            'float-slow': 'floatSlow 9s ease-in-out infinite',
+            'float-med':  'floatSlow 7s ease-in-out infinite',
+            'float-fast': 'floatSlow 5s ease-in-out infinite',
+            'marquee':    'marquee 40s linear infinite',
+            'fade-up':    'fadeUp .8s cubic-bezier(.22,1,.36,1) both',
+            'pulse-ring':'pulseRing 2.2s ease-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%,100%': { transform: 'translateY(0) rotate(var(--r,0deg))' },
+              '50%':     { transform: 'translateY(-14px) rotate(calc(var(--r,0deg) + 2deg))' },
+            },
+            marquee: {
+              '0%':   { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            fadeUp: {
+              '0%':   { opacity: 0, transform: 'translateY(24px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+            pulseRing: {
+              '0%':   { transform: 'scale(.85)', opacity: .7 },
+              '100%': { transform: 'scale(1.6)', opacity: 0 },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #FAFAF7; color: #0B0B0F; }
+    .ar { font-family: 'Tajawal', sans-serif; direction: rtl; }
+
+    /* Gradient background for hero */
+    .hero-bg {
+      background:
+        radial-gradient(1000px 500px at 85% -10%, rgba(255,200,230,.55), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(200,230,255,.5), transparent 60%),
+        radial-gradient(700px 400px at 50% 120%, rgba(255,236,200,.5), transparent 60%),
+        #FAFAF7;
+    }
+
+    /* Reveal-on-scroll: initial hidden state */
+    [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+    [data-reveal].is-in { opacity: 1; transform: translateY(0); }
+
+    /* Scroll-linked header blur */
+    .navbar {
+      background: rgba(250,250,247,.7);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .navbar.is-scrolled { background: rgba(250,250,247,.92); border-color: rgba(0,0,0,.06); }
+
+    /* Phone mockup */
+    .phone {
+      width: 300px; aspect-ratio: 9/19; border-radius: 46px; padding: 10px;
+      background: linear-gradient(180deg,#1a1a22,#0B0B0F);
+      box-shadow: 0 30px 80px -20px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08);
+      position: relative;
+    }
+    .phone::before {
+      content: ''; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      width: 100px; height: 28px; background: #0B0B0F; border-radius: 20px; z-index: 2;
+    }
+    .phone-screen {
+      width: 100%; height: 100%; border-radius: 36px; overflow: hidden; position: relative;
+      background: linear-gradient(180deg,#E8F0FE 0%, #FCE7F3 50%, #FFF 100%);
+      display: flex; flex-direction: column;
+    }
+    .msg-row { display: flex; padding: 0 14px; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 1.2; box-shadow: 0 4px 10px rgba(0,0,0,.04); }
+    .msg.incoming { background: #fff; color: #0B0B0F; border-bottom-left-radius: 6px; }
+    .msg.outgoing { background: #007AFF; color: #fff; border-bottom-right-radius: 6px; margin-left: auto; }
+    .status-bar { display:flex; justify-content:space-between; padding: 14px 22px 6px; font-size: 13px; font-weight: 600; color: #0B0B0F; }
+    .chat-header { text-align: center; padding: 6px 0 10px; border-bottom: 1px solid rgba(0,0,0,.06); background: rgba(255,255,255,.5); backdrop-filter: blur(6px); }
+    .keyboard { margin-top: auto; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); padding: 10px; border-top: 1px solid rgba(0,0,0,.06); }
+
+    /* Sticker bubble */
+    .sticker-chip {
+      display:inline-flex; align-items:center; justify-content:center;
+      border-radius: 16px; font-weight: 800; font-family:'Tajawal',sans-serif;
+      box-shadow: 0 10px 24px -10px rgba(0,0,0,.15);
+    }
+
+    /* Marquee track */
+    .marquee-track { display: flex; width: max-content; gap: 18px; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    /* Arabic calligraphy watermark */
+    .watermark {
+      font-family: 'Amiri', serif; position:absolute; pointer-events:none;
+      color: rgba(11,11,15,.04); font-weight: 700; user-select: none;
+    }
+
+    /* Download button */
+    .btn-appstore {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #0B0B0F; color: #fff; padding: 14px 22px; border-radius: 999px;
+      font-weight: 600; letter-spacing: -.01em; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 12px 30px -12px rgba(11,11,15,.5);
+    }
+    .btn-appstore:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(11,11,15,.6); }
+
+    /* Feature card hover */
+    .feature-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(0,0,0,.2); border-color: #0B0B0F; }
+
+    /* Sticker grid hover */
+    .sticker-tile { transition: transform .3s ease, box-shadow .3s ease; }
+    .sticker-tile:hover { transform: translateY(-3px) rotate(-2deg) scale(1.04); }
+
+    /* Pulse ring around download */
+    .pulse-ring { position:absolute; inset:0; border-radius:inherit; border:2px solid currentColor; opacity:.4; animation: pulseRing 2.2s ease-out infinite; pointer-events:none; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-ink selection:text-white">
+  <!-- =============== NAV =============== -->
+  <header class="navbar fixed top-0 inset-x-0 z-50">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-8 py-3.5">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-ink text-white grid place-items-center font-bold text-lg">
+          <span class="ar">ك</span>
+        </span>
+        <span class="font-bold tracking-tight text-[15px]">Arabic Stickers</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-[13.5px] text-neutral-600">
+        <a href="#features" class="hover:text-ink transition">Features</a>
+        <a href="#screenshots" class="hover:text-ink transition">Screenshots</a>
+        <a href="#stickers" class="hover:text-ink transition">Stickers</a>
+        <a href="#how" class="hover:text-ink transition">How it works</a>
+        <a href="#faq" class="hover:text-ink transition">FAQ</a>
+      </div>
+      <a href="#download" class="inline-flex items-center gap-2 bg-ink text-white px-4 py-2 rounded-full text-[13px] font-semibold hover:bg-black/90 transition">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.43 2.22-1.22 3.02-.85.86-2.24 1.52-3.37 1.43-.13-1.12.43-2.29 1.18-3.03.82-.82 2.24-1.42 3.41-1.42zM20.6 17.42c-.57 1.27-.83 1.83-1.57 2.95-1.02 1.57-2.45 3.52-4.24 3.54-1.58.02-1.99-1.03-4.14-1.02-2.15.01-2.6 1.04-4.18 1.02-1.79-.02-3.15-1.78-4.17-3.35-2.85-4.38-3.14-9.52-1.39-12.24 1.25-1.95 3.22-3.1 5.07-3.1 1.88 0 3.07 1.03 4.63 1.03 1.51 0 2.43-1.03 4.61-1.03 1.65 0 3.4.9 4.65 2.46-4.09 2.24-3.42 8.09.73 9.74z"/></svg>
+        Download
+      </a>
+    </nav>
+  </header>
+
+  <!-- =============== HERO =============== -->
+  <section id="top" class="hero-bg relative overflow-hidden pt-36 pb-24 md:pt-44 md:pb-32">
+    <!-- Floating decor stickers -->
+    <div class="absolute top-28 left-[6%] animate-float-slow" style="--r:-8deg">
+      <div class="sticker-chip w-16 h-16 text-xl bg-rose text-rose-600 rotate-[-8deg]">حب</div>
+    </div>
+    <div class="absolute top-44 right-[8%] animate-float-med" style="--r:6deg">
+      <div class="sticker-chip w-14 h-14 text-lg bg-mint text-green-700 rotate-[6deg]">يلا</div>
+    </div>
+    <div class="absolute bottom-24 left-[12%] hidden md:block animate-float-fast" style="--r:10deg">
+      <div class="sticker-chip w-12 h-12 text-base bg-butter text-amber-700 rotate-[10deg]">نعم</div>
+    </div>
+    <div class="absolute bottom-36 right-[14%] hidden md:block animate-float-slow" style="--r:-6deg">
+      <div class="sticker-chip w-14 h-14 text-lg bg-lilac text-violet-700 rotate-[-6deg]">شكراً</div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid md:grid-cols-2 gap-14 items-center">
+        <!-- Copy -->
+        <div data-reveal>
+          <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur border border-black/5 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-widest uppercase text-neutral-700 shadow-soft">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            iMessage · WhatsApp · iOS
+          </div>
+          <h1 class="mt-5 text-5xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[.95]">
+            Speak <span class="relative inline-block">
+              Arabic
+              <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 220 14" fill="none"><path d="M3 9c40-6 84-8 136-6 35 1 62 4 78 7" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/></svg>
+            </span>.<br>
+            <span class="text-neutral-500">In every chat.</span>
+          </h1>
+          <p class="mt-6 text-lg text-neutral-600 max-w-xl leading-relaxed">
+            500+ authentic Arabic stickers, a custom sticker maker, a text repeater, and stylish TextFonts — all in one iOS app. Enjoy the Arabic culture, one message at a time.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="https://apps.apple.com/us/app/arabic-stickers-for-messages/id1462738142" target="_blank" rel="noopener" class="btn-appstore">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.43 2.22-1.22 3.02-.85.86-2.24 1.52-3.37 1.43-.13-1.12.43-2.29 1.18-3.03.82-.82 2.24-1.42 3.41-1.42zM20.6 17.42c-.57 1.27-.83 1.83-1.57 2.95-1.02 1.57-2.45 3.52-4.24 3.54-1.58.02-1.99-1.03-4.14-1.02-2.15.01-2.6 1.04-4.18 1.02-1.79-.02-3.15-1.78-4.17-3.35-2.85-4.38-3.14-9.52-1.39-12.24 1.25-1.95 3.22-3.1 5.07-3.1 1.88 0 3.07 1.03 4.63 1.03 1.51 0 2.43-1.03 4.61-1.03 1.65 0 3.4.9 4.65 2.46-4.09 2.24-3.42 8.09.73 9.74z"/></svg>
+              <div class="text-left leading-tight">
+                <div class="text-[10px] opacity-80 uppercase tracking-widest">Download on the</div>
+                <div class="text-[17px] font-semibold">App Store</div>
+              </div>
+            </a>
+            <a href="#features" class="inline-flex items-center gap-2 text-[14px] font-semibold text-ink hover:text-rose-600 transition">
+              See features
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Social proof strip -->
+          <div class="mt-10 flex items-center gap-4 text-sm">
+            <div class="flex items-center gap-0.5 text-amber-500">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L10 15l-5.3 2.8 1-5.9L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L10 15l-5.3 2.8 1-5.9L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L10 15l-5.3 2.8 1-5.9L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L10 15l-5.3 2.8 1-5.9L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><defs><linearGradient id="half"><stop offset="60%" stop-color="currentColor"/><stop offset="60%" stop-color="#E5E5E0"/></linearGradient></defs><path fill="url(#half)" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.2 1 5.9L10 15l-5.3 2.8 1-5.9L1.5 7.7l5.9-.9L10 1.5z"/></svg>
+            </div>
+            <span class="font-semibold text-ink">4.6</span>
+            <span class="text-neutral-500">· 219 ratings on the App Store</span>
+          </div>
+        </div>
+
+        <!-- Phone mockup -->
+        <div class="relative flex justify-center md:justify-end" data-reveal>
+          <!-- Glow -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[380px] h-[380px] rounded-full bg-gradient-to-br from-rose-200 via-sky-200 to-amber-200 blur-3xl opacity-50"></div>
+          </div>
+
+          <div class="phone relative">
+            <div class="phone-screen p-0 bg-white">
+              <img
+                src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/1d/a7/3f/1da73f6c-c436-fe85-77d2-4b5bcbfee54f/82d5b566-7476-4611-a06f-30b45ee8d94e_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-02-01_at_15.34.39.png/600x1067bb.png"
+                alt="Arabic Stickers app — iMessage sticker picker"
+                class="w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== LOGO / TRUST STRIP =============== -->
+  <section class="py-8 border-y border-black/5 bg-white/60">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-neutral-400 text-[12.5px] tracking-widest uppercase">
+      <span>Works With</span>
+      <span class="font-semibold text-neutral-700">iMessage</span>
+      <span class="w-1 h-1 rounded-full bg-neutral-300"></span>
+      <span class="font-semibold text-neutral-700">WhatsApp</span>
+      <span class="w-1 h-1 rounded-full bg-neutral-300"></span>
+      <span class="font-semibold text-neutral-700">Messages</span>
+      <span class="w-1 h-1 rounded-full bg-neutral-300"></span>
+      <span class="font-semibold text-neutral-700">iPhone & iPad</span>
+    </div>
+  </section>
+
+  <!-- =============== FEATURES =============== -->
+  <section id="features" class="relative py-28">
+    <div class="watermark text-[240px] -top-16 -right-10 select-none hidden lg:block">ميزات</div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
+      <div class="max-w-2xl" data-reveal>
+        <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-rose-600">Four tools · One app</div>
+        <h2 class="mt-3 text-4xl md:text-5xl font-black tracking-tight leading-[1.05]">
+          Everything you need to<br>chat in Arabic.
+        </h2>
+        <p class="mt-5 text-neutral-600 text-lg">
+          From hand-picked sticker packs to custom fonts — the only Arabic keyboard companion you'll ever need.
+        </p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Feature 1 -->
+        <div class="feature-card bg-white border border-black/5 rounded-3xl p-7 shadow-card" data-reveal>
+          <div class="w-12 h-12 rounded-2xl bg-rose text-rose-600 grid place-items-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">Arabic Stickers</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">500+ curated stickers for iMessage and WhatsApp. Emotions, phrases, culture — all in authentic Arabic.</p>
+          <div class="mt-5 flex gap-1.5">
+            <div class="sticker-chip w-9 h-9 text-[12px] bg-rose text-rose-600">حب</div>
+            <div class="sticker-chip w-9 h-9 text-[12px] bg-sky text-blue-700">نعم</div>
+            <div class="sticker-chip w-9 h-9 text-[12px] bg-mint text-green-700">شكراً</div>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card bg-white border border-black/5 rounded-3xl p-7 shadow-card" data-reveal style="transition-delay:80ms">
+          <div class="w-12 h-12 rounded-2xl bg-sky text-blue-700 grid place-items-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">Sticker Maker</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">Turn any photo into a custom sticker. Remove backgrounds, add text, share instantly.</p>
+          <div class="mt-5 h-10 bg-bone rounded-xl overflow-hidden flex">
+            <div class="flex-1 bg-gradient-to-r from-sky to-white"></div>
+            <div class="flex-1 bg-gradient-to-r from-white to-rose"></div>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card bg-white border border-black/5 rounded-3xl p-7 shadow-card" data-reveal style="transition-delay:160ms">
+          <div class="w-12 h-12 rounded-2xl bg-mint text-green-700 grid place-items-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">Text Repeater</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">Repeat any word or phrase — 10, 100, or 1000 times — with one tap.</p>
+          <div class="mt-5 font-mono text-[12px] bg-bone rounded-xl p-3 text-neutral-500 leading-tight">
+            <div>haha haha haha</div>
+            <div>haha haha haha</div>
+            <div class="text-ink font-semibold">×100 →</div>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card bg-white border border-black/5 rounded-3xl p-7 shadow-card" data-reveal style="transition-delay:240ms">
+          <div class="w-12 h-12 rounded-2xl bg-butter text-amber-700 grid place-items-center mb-5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight">TextFonts</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">Stylize your messages with dozens of unique fonts — stand out in every chat.</p>
+          <div class="mt-5 space-y-1 text-[13px] leading-tight">
+            <div class="font-bold">𝗔𝗮 𝗕𝗯 𝗖𝗰</div>
+            <div class="italic">𝘈𝘢 𝘉𝘣 𝘊𝘤</div>
+            <div style="font-family:serif">𝔄𝔞 𝔅𝔟 ℭ𝔠</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SCREENSHOTS =============== -->
+  <section id="screenshots" class="py-28 bg-bone border-y border-black/5 relative overflow-hidden">
+    <div class="watermark text-[220px] -top-8 -right-6 select-none hidden lg:block">لقطات</div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
+      <div class="text-center max-w-2xl mx-auto" data-reveal>
+        <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-rose-600">See it in action</div>
+        <h2 class="mt-3 text-4xl md:text-5xl font-black tracking-tight leading-[1.05]">
+          Straight from your iPhone.
+        </h2>
+        <p class="mt-5 text-neutral-600 text-lg">
+          Real screenshots from the App Store — stickers, sticker maker, text tools, and fonts.
+        </p>
+      </div>
+
+      <!-- Screenshot grid: stacked phone frames -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8" data-reveal>
+        <!-- Screenshot 1 -->
+        <div class="group relative">
+          <div class="aspect-[9/19] rounded-[32px] bg-ink p-[6px] shadow-lift transition group-hover:-translate-y-1 group-hover:shadow-[0_40px_70px_-20px_rgba(0,0,0,.35)]">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/1d/a7/3f/1da73f6c-c436-fe85-77d2-4b5bcbfee54f/82d5b566-7476-4611-a06f-30b45ee8d94e_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-02-01_at_15.34.39.png/600x1067bb.png"
+                 alt="Sticker picker inside iMessage" loading="lazy"
+                 class="w-full h-full object-cover rounded-[26px]" />
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-400">01</div>
+            <div class="mt-1 text-sm font-semibold">iMessage Stickers</div>
+          </div>
+        </div>
+
+        <!-- Screenshot 2 -->
+        <div class="group relative">
+          <div class="aspect-[9/19] rounded-[32px] bg-ink p-[6px] shadow-lift transition group-hover:-translate-y-1 group-hover:shadow-[0_40px_70px_-20px_rgba(0,0,0,.35)]">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/56/f9/b9/56f9b980-fb00-4643-3865-d8d44885e119/3abc4223-6c5c-4c7f-bfc1-675a2c017a4d_Simulator_Screen_Shot_-_iPhone_8_Plus_-_2022-02-01_at_15.34.56.png/600x1067bb.png"
+                 alt="Sending Arabic stickers in a chat" loading="lazy"
+                 class="w-full h-full object-cover rounded-[26px]" />
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-400">02</div>
+            <div class="mt-1 text-sm font-semibold">Sticker Packs</div>
+          </div>
+        </div>
+
+        <!-- Screenshot 3 -->
+        <div class="group relative">
+          <div class="aspect-[9/19] rounded-[32px] bg-ink p-[6px] shadow-lift transition group-hover:-translate-y-1 group-hover:shadow-[0_40px_70px_-20px_rgba(0,0,0,.35)]">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/89/3f/d8/893fd8c1-63d2-74c7-42b0-12ae8c5d0033/tns.oxlqfoeb.png/600x1067bb.png"
+                 alt="Sticker maker tool" loading="lazy"
+                 class="w-full h-full object-cover rounded-[26px]" />
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-400">03</div>
+            <div class="mt-1 text-sm font-semibold">Sticker Maker</div>
+          </div>
+        </div>
+
+        <!-- Screenshot 4 -->
+        <div class="group relative">
+          <div class="aspect-[9/19] rounded-[32px] bg-ink p-[6px] shadow-lift transition group-hover:-translate-y-1 group-hover:shadow-[0_40px_70px_-20px_rgba(0,0,0,.35)]">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/2b/1f/ca/2b1fca05-c118-8b4c-733a-3babc11913db/tns.ypkqfttk.png/600x1067bb.png"
+                 alt="Text tools and fonts" loading="lazy"
+                 class="w-full h-full object-cover rounded-[26px]" />
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-neutral-400">04</div>
+            <div class="mt-1 text-sm font-semibold">TextFonts & Tools</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== STICKER SHOWCASE =============== -->
+  <section id="stickers" class="py-28 bg-cream relative overflow-hidden">
+    <div class="watermark text-[220px] top-4 -left-6 select-none hidden lg:block">ملصقات</div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative">
+      <div class="text-center max-w-2xl mx-auto" data-reveal>
+        <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-rose-600">A few favorites</div>
+        <h2 class="mt-3 text-4xl md:text-5xl font-black tracking-tight leading-[1.05]">
+          A little language goes<br>a long way.
+        </h2>
+        <p class="mt-5 text-neutral-600 text-lg">
+          Hand-crafted stickers for every mood — greetings, blessings, jokes, and love.
+        </p>
+      </div>
+
+      <!-- Sticker grid -->
+      <div class="mt-14 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4" data-reveal>
+        <div class="sticker-tile sticker-chip aspect-square bg-rose text-rose-600 text-2xl sm:text-3xl">حب</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-sky text-blue-700 text-2xl sm:text-3xl">نعم</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-mint text-green-700 text-xl sm:text-2xl">شكراً</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-butter text-amber-700 text-xl sm:text-2xl">أهلاً</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-lilac text-violet-700 text-2xl sm:text-3xl">يلا</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-peach text-orange-700 text-xl sm:text-2xl">ماشي</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-rose text-rose-600 text-lg sm:text-xl">حبيبي</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-sky text-blue-700 text-xl sm:text-2xl">مبروك</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-mint text-green-700 text-xl sm:text-2xl">تمام</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-butter text-amber-700 text-lg sm:text-xl">صباح الخير</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-lilac text-violet-700 text-xl sm:text-2xl">ضحك</div>
+        <div class="sticker-tile sticker-chip aspect-square bg-peach text-orange-700 text-xl sm:text-2xl">قلبي</div>
+      </div>
+
+      <!-- Marquee strip -->
+      <div class="mt-14 marquee-wrap overflow-hidden py-3" data-reveal>
+        <div class="marquee-track animate-marquee">
+          <!-- Duplicate content twice for seamless loop -->
+          <div class="flex gap-4">
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-rose-600 text-xl">حب</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-blue-700 text-xl">نعم</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-green-700 text-xl">شكراً</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-amber-700 text-xl">أهلاً</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-violet-700 text-xl">يلا</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-orange-700 text-xl">ماشي</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-rose-600 text-xl">حبيبي</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-blue-700 text-xl">مبروك</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-green-700 text-xl">تمام</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-violet-700 text-xl">ضحك</div>
+          </div>
+          <div class="flex gap-4" aria-hidden="true">
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-rose-600 text-xl">حب</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-blue-700 text-xl">نعم</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-green-700 text-xl">شكراً</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-amber-700 text-xl">أهلاً</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-violet-700 text-xl">يلا</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-orange-700 text-xl">ماشي</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-rose-600 text-xl">حبيبي</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-blue-700 text-xl">مبروك</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-green-700 text-xl">تمام</div>
+            <div class="sticker-chip w-20 h-20 bg-white border border-black/5 text-violet-700 text-xl">ضحك</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== HOW IT WORKS =============== -->
+  <section id="how" class="py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid md:grid-cols-2 gap-14 items-start">
+        <div data-reveal>
+          <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-rose-600">Setup in 30 seconds</div>
+          <h2 class="mt-3 text-4xl md:text-5xl font-black tracking-tight leading-[1.05]">
+            Works instantly with<br>iMessage & WhatsApp.
+          </h2>
+          <p class="mt-5 text-neutral-600 text-lg max-w-md">
+            No signup. No hassle. Download, enable the keyboard, and start sending.
+          </p>
+        </div>
+
+        <div class="space-y-4" data-reveal>
+          <!-- Step 1 -->
+          <div class="bg-white border border-black/5 rounded-2xl p-6 flex items-start gap-5 shadow-card">
+            <div class="w-11 h-11 rounded-full bg-ink text-white grid place-items-center font-black text-lg shrink-0">1</div>
+            <div>
+              <h3 class="font-bold text-lg tracking-tight">Download the app</h3>
+              <p class="mt-1 text-neutral-600 text-sm leading-relaxed">Grab Arabic Stickers for Messages free on the App Store.</p>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="bg-white border border-black/5 rounded-2xl p-6 flex items-start gap-5 shadow-card">
+            <div class="w-11 h-11 rounded-full bg-ink text-white grid place-items-center font-black text-lg shrink-0">2</div>
+            <div>
+              <h3 class="font-bold text-lg tracking-tight">Open a chat</h3>
+              <p class="mt-1 text-neutral-600 text-sm leading-relaxed">In iMessage or WhatsApp, tap the sticker icon and pick Arabic Stickers.</p>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="bg-white border border-black/5 rounded-2xl p-6 flex items-start gap-5 shadow-card">
+            <div class="w-11 h-11 rounded-full bg-ink text-white grid place-items-center font-black text-lg shrink-0">3</div>
+            <div>
+              <h3 class="font-bold text-lg tracking-tight">Send in Arabic</h3>
+              <p class="mt-1 text-neutral-600 text-sm leading-relaxed">Tap a sticker, use TextFonts, or repeat a phrase — instantly, in any conversation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== FAQ =============== -->
+  <section id="faq" class="py-28 bg-bone border-y border-black/5">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-12" data-reveal>
+        <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-rose-600">FAQ</div>
+        <h2 class="mt-3 text-4xl md:text-5xl font-black tracking-tight leading-[1.05]">Quick answers.</h2>
+      </div>
+
+      <div class="divide-y divide-black/10 border-t border-b border-black/10" data-reveal>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center cursor-pointer list-none">
+            <span class="font-semibold">Is the app free?</span>
+            <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-neutral-600 text-sm leading-relaxed">Yes — Arabic Stickers for Messages is free to download on the App Store.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center cursor-pointer list-none">
+            <span class="font-semibold">Which apps can I send stickers in?</span>
+            <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-neutral-600 text-sm leading-relaxed">Mainly iMessage and WhatsApp on iPhone & iPad — but you can also copy stickers to any chat app that supports images.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center cursor-pointer list-none">
+            <span class="font-semibold">Can I create my own stickers?</span>
+            <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-neutral-600 text-sm leading-relaxed">Yes — the built-in Sticker Maker lets you turn any photo into a custom sticker.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center cursor-pointer list-none">
+            <span class="font-semibold">Do I need an Arabic keyboard?</span>
+            <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-neutral-600 text-sm leading-relaxed">No — stickers are images. For TextFonts and the Text Repeater, you type normally and the app handles the rest.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center cursor-pointer list-none">
+            <span class="font-semibold">Which devices are supported?</span>
+            <span class="text-neutral-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="mt-3 text-neutral-600 text-sm leading-relaxed">iPhone and iPad running a recent iOS version. See the App Store page for exact requirements.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== FINAL CTA =============== -->
+  <section id="download" class="py-32 bg-ink text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30"
+      style="background:
+        radial-gradient(600px 300px at 20% 20%, rgba(255,120,170,.5), transparent 60%),
+        radial-gradient(700px 400px at 80% 80%, rgba(120,170,255,.45), transparent 60%),
+        radial-gradient(500px 300px at 50% 50%, rgba(255,200,120,.3), transparent 60%);"></div>
+    <div class="watermark text-[300px] top-0 right-0 opacity-[0.04] hidden md:block" style="color:white">حب</div>
+
+    <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center" data-reveal>
+      <h2 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[.95]">
+        Chat in Arabic.<br>
+        <span class="text-white/60">Starting today.</span>
+      </h2>
+      <p class="mt-6 text-white/70 text-lg max-w-xl mx-auto">
+        Free download. No ads in stickers. Works with iMessage and WhatsApp on iPhone & iPad.
+      </p>
+      <div class="mt-10">
+        <a href="https://apps.apple.com/us/app/arabic-stickers-for-messages/id1462738142" target="_blank" rel="noopener" class="relative inline-flex items-center gap-3 bg-white text-ink px-8 py-5 rounded-full font-semibold shadow-lift hover:scale-[1.03] transition">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.43 2.22-1.22 3.02-.85.86-2.24 1.52-3.37 1.43-.13-1.12.43-2.29 1.18-3.03.82-.82 2.24-1.42 3.41-1.42zM20.6 17.42c-.57 1.27-.83 1.83-1.57 2.95-1.02 1.57-2.45 3.52-4.24 3.54-1.58.02-1.99-1.03-4.14-1.02-2.15.01-2.6 1.04-4.18 1.02-1.79-.02-3.15-1.78-4.17-3.35-2.85-4.38-3.14-9.52-1.39-12.24 1.25-1.95 3.22-3.1 5.07-3.1 1.88 0 3.07 1.03 4.63 1.03 1.51 0 2.43-1.03 4.61-1.03 1.65 0 3.4.9 4.65 2.46-4.09 2.24-3.42 8.09.73 9.74z"/></svg>
+          <div class="text-left leading-tight">
+            <div class="text-[11px] uppercase tracking-widest opacity-60">Download on the</div>
+            <div class="text-xl font-bold">App Store</div>
+          </div>
+          <span class="pulse-ring"></span>
+        </a>
+      </div>
+      <p class="mt-6 text-white/40 text-xs tracking-wide">أهلاً وسهلاً</p>
+    </div>
+  </section>
+
+  <!-- =============== FOOTER =============== -->
+  <footer class="py-10 bg-ink text-white/60 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-white/10 grid place-items-center font-bold">
+          <span class="ar text-white">ك</span>
+        </span>
+        <span class="text-white/80">Arabic Stickers for Messages</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs">
+        <a href="https://apps.apple.com/us/app/arabic-stickers-for-messages/id1462738142" target="_blank" rel="noopener" class="hover:text-white transition">App Store</a>
+        <a href="#faq" class="hover:text-white transition">Support</a>
+        <a href="#" class="hover:text-white transition">Privacy</a>
+      </div>
+      <div class="text-xs text-white/40">© 2026 · Made with ❤ for the Arabic world</div>
+    </div>
+  </footer>
+
+  <!-- =============== JS =============== -->
+  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+    // Navbar scrolled state
+    const nav = document.querySelector('.navbar');
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

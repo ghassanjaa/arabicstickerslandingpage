@@ -1,0 +1,113 @@
+<h2>Proposed page structure</h2>
+<p class="subtitle">Apple-style landing page optimized for App Store conversion. Scroll the wireframe below.</p>
+
+<style>
+  .lp { background:#FAFAF7; border-radius:20px; overflow:hidden; border:1px solid #E5E5E0; max-width:720px; margin:0 auto; font-family:-apple-system,'SF Pro Display',sans-serif; color:#111 }
+  .lp .bar { background:rgba(255,255,255,.8); backdrop-filter:blur(10px); padding:14px 28px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #EEE }
+  .lp .logo { font-weight:800; letter-spacing:-.02em }
+  .lp .navlinks { font-size:13px; color:#555; display:flex; gap:20px }
+  .lp .sec { padding:48px 28px; border-bottom:1px solid #F0F0EA }
+  .lp .tag { font-size:11px; letter-spacing:.2em; color:#888; text-transform:uppercase; margin-bottom:10px }
+  .lp h1 { font-size:40px; font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:0 0 14px }
+  .lp h4 { font-size:20px; font-weight:700; letter-spacing:-.02em; margin:0 0 6px }
+  .lp p { color:#555; font-size:13px; margin:0 0 10px; line-height:1.5 }
+  .lp .cta { display:inline-block; background:#111; color:white; padding:10px 18px; border-radius:999px; font-size:13px; font-weight:600; margin-top:6px }
+  .lp .phone { width:180px; height:340px; background:#111; border-radius:28px; padding:8px; margin:0 auto; box-shadow:0 30px 60px rgba(0,0,0,.15) }
+  .lp .screen { background:linear-gradient(#E8F0FE,#FCE7F3); height:100%; border-radius:22px; padding:12px; display:flex; flex-direction:column; gap:6px }
+  .lp .bubble { background:white; border-radius:14px; padding:8px; font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; align-self:flex-start; box-shadow:0 4px 10px rgba(0,0,0,.06) }
+  .lp .bubble.me { align-self:flex-end; background:#007AFF; color:white }
+  .lp .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px }
+  .lp .tile { background:white; border-radius:16px; padding:18px; border:1px solid #EEE }
+  .lp .icon { width:38px; height:38px; border-radius:10px; background:#111; color:white; display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:10px }
+  .lp .stickergrid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:16px }
+  .lp .sticker { aspect-ratio:1; border-radius:12px; background:white; display:flex; align-items:center; justify-content:center; font-family:'Tajawal',sans-serif; font-weight:800; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,.06) }
+  .lp .two { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center }
+  .lp .footer { padding:24px 28px; background:#F5F5F0; font-size:11px; color:#888; display:flex; justify-content:space-between }
+  .lp .appstore { display:inline-flex; align-items:center; gap:8px; background:#111; color:white; padding:8px 16px; border-radius:12px; font-size:12px; margin-top:6px }
+</style>
+
+<div class="lp">
+  <!-- Nav -->
+  <div class="bar">
+    <div class="logo">Arabic Stickers</div>
+    <div class="navlinks"><span>Features</span><span>Stickers</span><span>FAQ</span><span class="cta" style="margin:0;padding:6px 14px;font-size:12px">Download</span></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="sec" style="background:linear-gradient(180deg,#FFFBF2,#FAFAF7)">
+    <div class="two">
+      <div>
+        <div class="tag">iMessage · WhatsApp</div>
+        <h1>Speak Arabic.<br>In every chat.</h1>
+        <p>500+ Arabic stickers, a custom sticker maker, text repeater, and stylish TextFonts — all in one iOS app.</p>
+        <span class="appstore">⬇ Download on the App Store</span>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="bubble">أهلاً 👋</div>
+          <div class="bubble me">كيف الحال؟</div>
+          <div class="bubble">الحمد لله</div>
+          <div class="bubble me" style="background:#FFE0E9;color:#E11D48">حبيبي ❤</div>
+          <div style="margin-top:auto;background:white;border-radius:14px;padding:8px;display:flex;gap:4px">
+            <div style="width:22px;height:22px;border-radius:6px;background:#FFE0E9"></div>
+            <div style="width:22px;height:22px;border-radius:6px;background:#DBEAFE"></div>
+            <div style="width:22px;height:22px;border-radius:6px;background:#DCFCE7"></div>
+            <div style="width:22px;height:22px;border-radius:6px;background:#FEF3C7"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="sec">
+    <div class="tag">Four tools in one app</div>
+    <h4 style="font-size:28px">Everything you need to chat in Arabic.</h4>
+    <div class="grid3">
+      <div class="tile"><div class="icon">💬</div><h4>Arabic Stickers</h4><p>Curated packs for iMessage & WhatsApp.</p></div>
+      <div class="tile"><div class="icon">✂</div><h4>Sticker Maker</h4><p>Turn any photo into a sticker.</p></div>
+      <div class="tile"><div class="icon">↻</div><h4>Text Repeater</h4><p>Repeat any text instantly.</p></div>
+      <div class="tile"><div class="icon">A</div><h4>TextFonts</h4><p>Stylish fonts for every message.</p></div>
+    </div>
+  </div>
+
+  <!-- Sticker showcase -->
+  <div class="sec" style="background:#F5F3EE">
+    <div class="tag">Sample Pack</div>
+    <h4 style="font-size:28px">A little language goes a long way.</h4>
+    <div class="stickergrid">
+      <div class="sticker" style="color:#E11D48;background:#FFE0E9">حب</div>
+      <div class="sticker" style="color:#1D4ED8;background:#DBEAFE">نعم</div>
+      <div class="sticker" style="color:#15803D;background:#DCFCE7">شكراً</div>
+      <div class="sticker" style="color:#B45309;background:#FEF3C7">أهلاً</div>
+      <div class="sticker" style="color:#6D28D9;background:#EDE9FE">يلا</div>
+      <div class="sticker" style="color:#BE185D;background:#FCE7F3">ماشي</div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="sec">
+    <div class="tag">3 steps</div>
+    <h4 style="font-size:28px">Works with iMessage in seconds.</h4>
+    <div class="grid3">
+      <div class="tile"><div class="icon">1</div><h4>Download</h4><p>Free on the App Store.</p></div>
+      <div class="tile"><div class="icon">2</div><h4>Enable</h4><p>Turn on the sticker keyboard.</p></div>
+      <div class="tile"><div class="icon">3</div><h4>Send</h4><p>Tap any sticker to send.</p></div>
+    </div>
+  </div>
+
+  <!-- Final CTA -->
+  <div class="sec" style="background:#111;color:white;text-align:center">
+    <h4 style="color:white;font-size:32px">Ready to chat in Arabic?</h4>
+    <p style="color:#AAA">Free. No ads in the stickers. iPhone & iPad.</p>
+    <span class="appstore" style="background:white;color:#111">⬇ Download on the App Store</span>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div>© 2026 Arabic Stickers</div>
+    <div>Privacy · Support · Contact</div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:24px;text-align:center">That's 6 sections: Nav · Hero · Features · Sticker Showcase · How-it-works · Final CTA + Footer.<br>Tech: static HTML + Tailwind CSS + tiny vanilla JS. Ships as a single folder you can host anywhere.</p>
